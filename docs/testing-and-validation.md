@@ -1,6 +1,6 @@
 # Testing and Validation
 
-This document is a validation plan. It does not represent completed production testing.
+This document records the successful folder-creation test and identifies additional reliability tests that remain.
 
 ## Pre-test safeguards
 
@@ -14,12 +14,12 @@ This document is a validation plan. It does not represent completed production t
 
 | Test | Expected result | Status |
 |---|---|---|
-| A deal reaches Closed Won | Make detects the qualifying deal | Not documented |
-| Associated contact lookup | Correct associated contact is retrieved | Not documented |
-| Associated company lookup | Correct associated company is retrieved | Not documented |
-| Parent folder creation | A folder is created using the deal name | Not documented |
-| Subfolder creation | All seven expected folders are created under the parent | Not documented |
-| Scenario completion | Execution ends after the seventh subfolder action | Not documented |
+| A deal reaches Closed Won | Make detects the qualifying deal | Passed |
+
+
+| Parent folder creation | A folder is created using the deal name | Passed |
+| Subfolder creation | All seven expected folders are created under the parent | Passed |
+| Scenario completion | Execution ends after the seventh subfolder action | Confirmed after folder creation |
 | Parent folder naming | Team member can rename it to the client/company name | Manual process |
 
 ## Reliability tests to add
@@ -41,6 +41,6 @@ For each test, record:
 
 ## Current validation status
 
-The scenario's modules and schedule have been configured, but a successful end-to-end production test has not yet been documented. Duplicate-run prevention and error recovery also remain unverified.
+A successful test run confirmed that the streamlined scenario creates the parent folder and all seven expected subfolders. Duplicate-run prevention, partial-failure recovery, and broader production edge cases remain unverified. The test confirms the folder-creation path, not the entire client onboarding process.
 
 Do not describe the workflow as fully tested or production-proven until the test cases above have been executed and the results recorded.
