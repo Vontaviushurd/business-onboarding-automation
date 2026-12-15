@@ -2,7 +2,7 @@
 
 ## Trigger and CRM retrieval
 
-The Make scenario monitors HubSpot deals for the **Closed Won** stage. The deal ID is used to retrieve the deal's associated contact and associated company.
+The Make scenario monitors HubSpot deals for the **Closed Won** stage. The original Closed Won trigger starts the folder-creation workflow directly. Separate HubSpot contact and company lookup modules were removed from the streamlined scenario.
 
 ## Google Drive actions
 
@@ -29,14 +29,14 @@ The parent folder is initially named after the HubSpot deal. A team member manua
 ## Configuration checklist
 
 - [x] HubSpot Closed Won trigger configured
-- [x] Associated contact retrieval configured
-- [x] Associated company retrieval configured
 - [x] Google Drive parent folder action configured
 - [x] Seven subfolder creation actions configured
 - [x] Business-day schedule configured
 - [ ] Duplicate-run prevention verified
 - [ ] Error handling and recovery documented
-- [ ] End-to-end production test documented
+- [x] Test run confirmed parent folder and all seven subfolders were created
+- [ ] Duplicate-trigger behavior tested
+- [ ] Partial-failure recovery tested
 
 ## Credentials and privacy
 
