@@ -5,17 +5,15 @@
 | System | Responsibility |
 |---|---|
 | HubSpot | Source of deal stage and associated CRM records |
-| Make | Detects qualifying deals, retrieves related records, and orchestrates folder creation |
+| Make | Detects qualifying deals and orchestrates folder creation |
 | Google Drive | Stores the client parent folder and its standard subfolders |
 
 ## Execution sequence
 
 1. **Trigger:** Make watches HubSpot deals for the Closed Won stage.
-2. **Contact lookup:** The deal ID is used to retrieve the associated contact record.
-3. **Company lookup:** The deal ID is used to retrieve the associated company record.
-4. **Parent folder:** Make creates a Google Drive folder using the HubSpot deal name.
-5. **Subfolder creation:** Make creates the seven standard subfolders in sequence.
-6. **Completion:** The scenario ends after the final subfolder action.
+2. **Parent folder:** Make creates a Google Drive folder using the HubSpot deal name.
+3. **Subfolder creation:** Make creates the seven standard subfolders in sequence.
+4. **Completion:** The scenario ends after the final subfolder action.
 
 ## Sequence diagram
 
@@ -27,10 +25,6 @@ sequenceDiagram
 
     M->>H: Watch Closed Won deals
     H-->>M: Deal record and deal ID
-    M->>H: Retrieve associated contact
-    H-->>M: Contact record
-    M->>H: Retrieve associated company
-    H-->>M: Company record
     M->>D: Create parent folder using deal name
     D-->>M: Parent folder created
     loop Seven standard folders
@@ -63,5 +57,6 @@ Configured for a two-hour interval, Monday through Friday, within the 8:00 AM to
 
 - The workflow creates folders. It does not complete forms, send onboarding emails, or automate the entire client onboarding process.
 - Parent-folder renaming remains manual.
+- A test run successfully created the parent folder and all seven subfolders.
 - Duplicate-run prevention has not been confirmed.
-- Error recovery and end-to-end production validation still need documentation.
+- Error recovery and production edge cases still need testing.
