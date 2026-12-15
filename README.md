@@ -17,25 +17,21 @@ The automation is designed to reduce repetitive setup work and give each new cli
 ## Workflow architecture
 
 1. Make monitors HubSpot for deals that reach **Closed Won**.
-2. The workflow uses the deal ID to retrieve the associated contact.
-3. It retrieves the associated company.
-4. It creates a Google Drive parent folder using the HubSpot deal name.
-5. It creates seven standard subfolders inside that parent folder.
-6. The scenario ends after the seventh subfolder action.
+2. The workflow creates a Google Drive parent folder using the HubSpot deal name.
+3. It creates seven standard subfolders inside that parent folder.
+4. The scenario ends after the seventh subfolder action.
 
 ```mermaid
 flowchart TD
-    A[HubSpot: Watch Closed Won Deals] --> B[Retrieve associated contact]
-    B --> C[Retrieve associated company]
-    C --> D[Create Google Drive parent folder]
-    D --> E[Contract]
-    E --> F[Client Submitted Info]
-    F --> G[Meetings]
-    G --> H[Kickoff Call]
-    H --> I[Website]
-    I --> J[Social Media]
-    J --> K[Other Digital Assets]
-    K --> L[Scenario ends]
+    A[HubSpot: Watch Closed Won Deals] --> B[Create Google Drive parent folder]
+    B --> C[Contract]
+    C --> D[Client Submitted Info]
+    D --> E[Meetings]
+    E --> F[Kickoff Call]
+    F --> G[Website]
+    G --> H[Social Media]
+    H --> I[Other Digital Assets]
+    I --> J[Scenario ends]
 ```
 
 ## Standard folder structure
@@ -62,16 +58,14 @@ The scenario is configured to run every two hours on business days, Monday throu
 | Component | Status |
 |---|---|
 | HubSpot Closed Won trigger | Configured |
-| Associated contact retrieval | Configured |
-| Associated company retrieval | Configured |
 | Google Drive parent folder creation | Configured |
 | Seven standard subfolder actions | Configured |
 | Business-day schedule | Configured |
 | Automatic parent-folder renaming | Not implemented. Manual step |
 | Duplicate-run prevention | Not confirmed |
-| End-to-end production validation | Not yet documented |
+| End-to-end folder-creation test | Successfully completed |
 
-This documentation describes the configured workflow. It does not claim that production edge cases have been tested or that the full client onboarding process is automated.
+The updated scenario has successfully completed a test confirming creation of the parent folder and all seven subfolders. Duplicate-run prevention, error recovery, and production edge cases have not yet been verified. The full client onboarding process is not automated.
 
 ## Business impact
 
@@ -89,7 +83,7 @@ The workflow standardizes initial client folder preparation and reduces repetiti
 - Implement and verify duplicate-run prevention.
 - Add error handling for partially completed folder creation.
 - Evaluate using the associated company name for the parent folder at creation time.
-- Document an end-to-end test with sanitized test records.
+- Document additional reliability tests, including duplicate-trigger and partial-failure behavior.
 - Measure actual time saved by the folder setup automation.
 - Add a sanitized workflow screenshot after removing client and account information.
 
